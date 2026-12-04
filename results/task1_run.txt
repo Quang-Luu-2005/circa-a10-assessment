@@ -1,0 +1,5 @@
+Tổng dòng dữ liệu: 50
+Hợp lệ: 20 | Bị loại: 30 {'STATUS': 22, 'DUPLICATE': 5, 'MISSING_AMOUNT': 1, 'CURRENCY': 1, 'NEGATIVE_AMOUNT': 1}
+Doanh thu: 11,010,000 VND
+Khách doanh thu cao nhất: C07 (2,140,000 VND)
+Đã ghi kết quả vào: D:\Test\Circa_Interview\submission\task1\output

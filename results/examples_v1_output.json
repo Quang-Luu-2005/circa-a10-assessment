@@ -1,0 +1,101 @@
+[
+  {
+    "id": "E01_at_600k_no_discount",
+    "automatic_discount": 0,
+    "voucher_discount": 0,
+    "shipping": 30000,
+    "total": 630000
+  },
+  {
+    "id": "E02_just_over_600k",
+    "automatic_discount": 48000,
+    "voucher_discount": 0,
+    "shipping": 30000,
+    "total": 582001
+  },
+  {
+    "id": "E03_floor_rounding",
+    "automatic_discount": 48987,
+    "voucher_discount": 0,
+    "shipping": 30000,
+    "total": 593358
+  },
+  {
+    "id": "E04_below_free_ship",
+    "automatic_discount": 95999,
+    "voucher_discount": 0,
+    "shipping": 30000,
+    "total": 1134000
+  },
+  {
+    "id": "E05_free_ship",
+    "automatic_discount": 96000,
+    "voucher_discount": 0,
+    "shipping": 0,
+    "total": 1104000
+  },
+  {
+    "id": "E06_free_ship_before_discount",
+    "automatic_discount": 100000,
+    "voucher_discount": 0,
+    "shipping": 0,
+    "total": 1150000
+  },
+  {
+    "id": "E07_hits_cap",
+    "automatic_discount": 115000,
+    "voucher_discount": 0,
+    "shipping": 0,
+    "total": 1322500
+  },
+  {
+    "id": "E08_max_values",
+    "automatic_discount": 115000,
+    "voucher_discount": 0,
+    "shipping": 0,
+    "total": 999885000
+  },
+  {
+    "id": "E09_extra_field_ignored",
+    "automatic_discount": 56000,
+    "voucher_discount": 0,
+    "shipping": 0,
+    "total": 644000
+  },
+  {
+    "id": "X01_bool",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "X02_string",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "X03_null",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "X04_decimal",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "X05_negative",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "X06_too_large",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "X07_missing_shipping",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": "E01_at_600k_no_discount",
+    "error": "INVALID_INPUT"
+  },
+  {
+    "id": null,
+    "error": "INVALID_INPUT"
+  }
+]

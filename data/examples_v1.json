@@ -1,0 +1,20 @@
+[
+  {"id": "E01_at_600k_no_discount", "subtotal": 600000, "shipping": 30000},
+  {"id": "E02_just_over_600k", "subtotal": 600001, "shipping": 30000},
+  {"id": "E03_floor_rounding", "subtotal": 612345, "shipping": 30000},
+  {"id": "E04_below_free_ship", "subtotal": 1199999, "shipping": 30000},
+  {"id": "E05_free_ship", "subtotal": 1200000, "shipping": 30000},
+  {"id": "E06_free_ship_before_discount", "subtotal": 1250000, "shipping": 30000},
+  {"id": "E07_hits_cap", "subtotal": 1437500, "shipping": 30000},
+  {"id": "E08_max_values", "subtotal": 1000000000, "shipping": 1000000000},
+  {"id": "E09_extra_field_ignored", "subtotal": 700000, "shipping": 0, "voucher": "ABC"},
+  {"id": "X01_bool", "subtotal": true, "shipping": 30000},
+  {"id": "X02_string", "subtotal": "700000", "shipping": 30000},
+  {"id": "X03_null", "subtotal": null, "shipping": 30000},
+  {"id": "X04_decimal", "subtotal": 700000.0, "shipping": 30000},
+  {"id": "X05_negative", "subtotal": 700000, "shipping": -1},
+  {"id": "X06_too_large", "subtotal": 1000000001, "shipping": 0},
+  {"id": "X07_missing_shipping", "subtotal": 700000},
+  {"id": "E01_at_600k_no_discount", "subtotal": 1, "shipping": 1},
+  {"subtotal": 1, "shipping": 1}
+]

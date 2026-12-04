@@ -1,0 +1,61 @@
+# Chạy lúc 2026-12-03 21:42:37, Python 3.12.4 trên Windows 11
+# Lệnh: python -m unittest discover -s tests -v
+
+test_empty_array (test_checkout_v1.TestCli.test_empty_array) ... ok
+test_not_array_or_bad_json (test_checkout_v1.TestCli.test_not_array_or_bad_json) ... ok
+test_sample_file (test_checkout_v1.TestCli.test_sample_file) ... ok
+test_stdin_same_as_file (test_checkout_v1.TestCli.test_stdin_same_as_file) ... ok
+test_random_invariants (test_checkout_v1.TestProperties.test_random_invariants) ... ok
+test_free_shipping_uses_subtotal_before_discount (test_checkout_v1.TestRules.test_free_shipping_uses_subtotal_before_discount) ... ok
+test_integer_floor_matches_exact_math (test_checkout_v1.TestRules.test_integer_floor_matches_exact_math) ... ok
+test_table (test_checkout_v1.TestRules.test_table) ... ok
+test_bad_ids (test_checkout_v1.TestValidation.test_bad_ids) ... ok
+test_bad_shipping (test_checkout_v1.TestValidation.test_bad_shipping) ... ok
+test_bad_subtotal (test_checkout_v1.TestValidation.test_bad_subtotal) ... ok
+test_bounds_are_inclusive (test_checkout_v1.TestValidation.test_bounds_are_inclusive) ... ok
+test_duplicate_id_keeps_first (test_checkout_v1.TestValidation.test_duplicate_id_keeps_first) ... ok
+test_extra_fields_ignored (test_checkout_v1.TestValidation.test_extra_fields_ignored) ... ok
+test_missing_fields (test_checkout_v1.TestValidation.test_missing_fields) ... ok
+test_one_bad_item_does_not_stop_others (test_checkout_v1.TestValidation.test_one_bad_item_does_not_stop_others) ... ok
+test_not_array (test_checkout_v2.TestCli.test_not_array) ... ok
+test_sample_file (test_checkout_v2.TestCli.test_sample_file) ... ok
+test_stdin (test_checkout_v2.TestCli.test_stdin) ... ok
+test_free_shipping_ignores_eligible (test_checkout_v2.TestEligibleRules.test_free_shipping_ignores_eligible) ... ok
+test_table (test_checkout_v2.TestEligibleRules.test_table) ... ok
+test_bad_eligible_values (test_checkout_v2.TestEligibleValidation.test_bad_eligible_values) ... ok
+test_eligible_greater_than_subtotal (test_checkout_v2.TestEligibleValidation.test_eligible_greater_than_subtotal) ... ok
+test_eligible_valid_but_subtotal_invalid (test_checkout_v2.TestEligibleValidation.test_eligible_valid_but_subtotal_invalid) ... ok
+test_missing_eligible (test_checkout_v2.TestEligibleValidation.test_missing_eligible) ... ok
+test_mixed_batch_keeps_order_and_ids (test_checkout_v2.TestEligibleValidation.test_mixed_batch_keeps_order_and_ids) ... ok
+test_v1_rules_still_validated (test_checkout_v2.TestEligibleValidation.test_v1_rules_still_validated) ... ok
+test_boundaries (test_checkout_v2.TestRegressionAgainstV1.test_boundaries) ... ok
+test_invalid_inputs_same (test_checkout_v2.TestRegressionAgainstV1.test_invalid_inputs_same) ... ok
+test_random (test_checkout_v2.TestRegressionAgainstV1.test_random) ... ok
+test_sample_files_agree (test_checkout_v2.TestRegressionAgainstV1.test_sample_files_agree) ... ok
+test_against_hand_listed_valid_orders (test_task1.TestRealData.test_against_hand_listed_valid_orders) ... ok
+test_bridge_reproduces_draft_number (test_task1.TestRealData.test_bridge_reproduces_draft_number) ... ok
+test_clean_ids_unique (test_task1.TestRealData.test_clean_ids_unique) ... ok
+test_duplicates_have_earlier_occurrence (test_task1.TestRealData.test_duplicates_have_earlier_occurrence) ... ok
+test_every_row_accounted_once (test_task1.TestRealData.test_every_row_accounted_once) ... ok
+test_excluded_rows_point_at_right_order (test_task1.TestRealData.test_excluded_rows_point_at_right_order) ... ok
+test_expected_exclusions (test_task1.TestRealData.test_expected_exclusions) ... ok
+test_submitted_files_match_program (test_task1.TestRealData.test_submitted_files_match_program) ... ok
+test_top_customer (test_task1.TestRealData.test_top_customer) ... ok
+test_totals_consistent (test_task1.TestRealData.test_totals_consistent) ... ok
+test_customer_without_valid_order_not_in_summary (test_task1.TestRules.test_customer_without_valid_order_not_in_summary) ... ok
+test_duplicate_beats_everything (test_task1.TestRules.test_duplicate_beats_everything) ... ok
+test_duplicate_of_excluded_first_row (test_task1.TestRules.test_duplicate_of_excluded_first_row) ... ok
+test_missing_beats_currency (test_task1.TestRules.test_missing_beats_currency) ... ok
+test_negative_beats_currency (test_task1.TestRules.test_negative_beats_currency) ... ok
+test_non_integer_amount_fails_loudly (test_task1.TestRules.test_non_integer_amount_fails_loudly) ... ok
+test_row_numbers_start_at_2 (test_task1.TestRules.test_row_numbers_start_at_2) ... ok
+test_status_beats_amount_and_currency (test_task1.TestRules.test_status_beats_amount_and_currency) ... ok
+test_status_is_exact (test_task1.TestRules.test_status_is_exact) ... ok
+test_unsupported_currency (test_task1.TestRules.test_unsupported_currency) ... ok
+test_usd_conversion (test_task1.TestRules.test_usd_conversion) ... ok
+test_zero_amount_is_valid (test_task1.TestRules.test_zero_amount_is_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 0.798s
+
+OK
