@@ -1,4 +1,4 @@
-# Chạy lúc 2026-12-04 08:51:09, Python 3.12.4 trên Windows 11
+# Chạy lúc 2026-12-04 09:11:24, Python 3.12.4 trên Windows 11
 # Lệnh: python -m unittest discover -s tests -v
 
 test_empty_array (test_checkout_v1.TestCli.test_empty_array) ... ok
@@ -29,6 +29,7 @@ test_missing_eligible (test_checkout_v2.TestEligibleValidation.test_missing_elig
 test_mixed_batch_keeps_order_and_ids (test_checkout_v2.TestEligibleValidation.test_mixed_batch_keeps_order_and_ids) ... ok
 test_v1_rules_still_validated (test_checkout_v2.TestEligibleValidation.test_v1_rules_still_validated) ... ok
 test_boundaries (test_checkout_v2.TestRegressionAgainstV1.test_boundaries) ... ok
+test_custom_samples_match_v1 (test_checkout_v2.TestRegressionAgainstV1.test_custom_samples_match_v1) ... ok
 test_invalid_inputs_same (test_checkout_v2.TestRegressionAgainstV1.test_invalid_inputs_same) ... ok
 test_random (test_checkout_v2.TestRegressionAgainstV1.test_random) ... ok
 test_sample_files_agree (test_checkout_v2.TestRegressionAgainstV1.test_sample_files_agree) ... ok
@@ -56,6 +57,6 @@ test_usd_conversion (test_task1.TestRules.test_usd_conversion) ... ok
 test_zero_amount_is_valid (test_task1.TestRules.test_zero_amount_is_valid) ... ok
 
 ----------------------------------------------------------------------
-Ran 53 tests in 0.773s
+Ran 54 tests in 0.751s
 
 OK

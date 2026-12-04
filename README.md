@@ -10,7 +10,7 @@ Từ thư mục chứa file README này:
 python run_all.py
 ```
 
-Lệnh này chạy cả ba bài, lưu kết quả vào `output/` của từng bài, chạy 53 kiểm thử và trả mã thoát khác 0 nếu có lỗi.
+Lệnh này chạy cả ba bài, lưu kết quả vào `output/` của từng bài, chạy 54 kiểm thử và trả mã thoát khác 0 nếu có lỗi.
 
 ## Cấu trúc
 
@@ -33,6 +33,8 @@ run_all.py                Chạy cả ba bài và kiểm thử
 ```
 
 Các thư mục `input/` chứa bản sao dữ liệu gốc dùng cho từng bài. [Ví dụ v1](task2/input/my_sample_v1.json) và [ví dụ v2](task3/input/my_sample_v2.json) bao gồm đầu vào thông thường, các giá trị ở hai phía của ngưỡng và dữ liệu sai kiểu. Trong JSON, `"NaN"` là một chuỗi và được kiểm tra như đầu vào sai kiểu. Bộ kiểm thử Python cũng kiểm tra giá trị `float("nan")`.
+
+33 ca đầu của `my_sample_v2.json` tương ứng với các ca của v1. Các đơn có `subtotal` hợp lệ dùng `eligible = subtotal`. Các ca `subtotal` sai dùng `eligible = 0` để kiểm tra riêng lỗi số tiền. 27 ca tiếp theo kiểm tra các quy tắc và đầu vào dành riêng cho `eligible`.
 
 ## Bài 1 — Làm sạch đơn hàng
 
@@ -84,7 +86,7 @@ Xem [kết quả trên dữ liệu mẫu](task3/output/sample_v2_output.json), [
 
 Ví dụ khác biệt: `subtotal = 1,300,000, eligible = 500,000` → không giảm (eligible chưa qua ngưỡng) nhưng vẫn miễn phí giao hàng → total 1,300,000.
 
-**Không làm hỏng hành vi cũ:** `tests/test_checkout_v2.py::TestRegressionAgainstV1` chạy v1 và v2 (với `eligible = subtotal`) trên 39 tổ hợp giá trị biên, 20,000 đầu vào ngẫu nhiên, các đầu vào lỗi và file mẫu của đề, rồi so sánh từng kết quả — tất cả giống hệt.
+**Không làm hỏng hành vi cũ:** `tests/test_checkout_v2.py::TestRegressionAgainstV1` chạy v1 và v2 (với `eligible = subtotal`) trên 39 tổ hợp giá trị biên, 20,000 đầu vào ngẫu nhiên, các đầu vào lỗi, file mẫu của đề và 33 ca bổ sung của v1, rồi so sánh từng kết quả — tất cả giống hệt.
 
 ## Kiểm thử
 
@@ -96,9 +98,9 @@ python -m unittest discover -s tests -v
 |---|---:|---|
 | `tests/test_task1.py` | 22 | Thứ tự ưu tiên lý do (CSV nhỏ tự tạo), số 0, quy đổi USD, số dòng; trên dữ liệu thật: bảo toàn số dòng và số tiền, so với danh sách đơn hợp lệ liệt kê tay, tái tạo con số báo cáo nháp, file nộp khớp chương trình |
 | `tests/test_checkout_v1.py` | 16 | Bảng giá trị biên tính tay, làm tròn so với phân số chính xác, mọi kiểu dữ liệu sai, id thiếu/trùng, một đơn lỗi không làm dừng mảng, 20,000 đầu vào ngẫu nhiên kiểm tra bất biến, CLI (file, stdin, mảng rỗng, JSON hỏng) |
-| `tests/test_checkout_v2.py` | 15 | Quy tắc eligible, kiểm tra eligible, hồi quy so với v1, CLI |
+| `tests/test_checkout_v2.py` | 16 | Quy tắc eligible, kiểm tra eligible, hồi quy so với v1, CLI |
 
-Cả 53 kiểm thử đều đạt. [Log kiểm thử](tests/test_run.txt)
+Cả 54 kiểm thử đều đạt. [Log kiểm thử](tests/test_run.txt)
 
 ## Tôi đã kiểm tra kết quả như thế nào
 

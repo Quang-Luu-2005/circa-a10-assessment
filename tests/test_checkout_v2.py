@@ -128,6 +128,22 @@ class TestRegressionAgainstV1(unittest.TestCase):
         self.assertEqual(v2.process(s2), v1.process(s1))
 
 
+    def test_custom_samples_match_v1(self):
+        with open(os.path.join(ROOT, "task2", "input", "my_sample_v1.json"), encoding="utf-8") as f:
+            items_v1 = json.load(f)
+        with open(os.path.join(ROOT, "task3", "input", "my_sample_v2.json"), encoding="utf-8") as f:
+            common_items_v2 = json.load(f)[:len(items_v1)]
+
+        expected = []
+        for row in items_v1:
+            subtotal = row.get("subtotal")
+            eligible = subtotal if type(subtotal) is int and 0 <= subtotal <= 1_000_000_000 else 0
+            expected.append({**row, "eligible": eligible})
+
+        self.assertEqual(common_items_v2, expected)
+        self.assertEqual(v2.process(common_items_v2), v1.process(items_v1))
+
+
 class TestCli(unittest.TestCase):
     def run_cli(self, args, stdin=None):
         return subprocess.run([sys.executable, SCRIPT, *args], input=stdin, capture_output=True,
