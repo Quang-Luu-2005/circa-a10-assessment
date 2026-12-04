@@ -117,7 +117,8 @@ Cả 53 kiểm thử đều đạt. [Log kiểm thử](tests/test_run.txt)
 
 **Bài 2 và 3**
 - **Số `1.0` trong JSON bị coi là số thập phân → INVALID_INPUT**, dù giá trị bằng số nguyên. Tương tự `1e3`.
-- **`id`** phải là chuỗi khác rỗng. Thiếu/sai kiểu → INVALID_INPUT, trả lại nguyên giá trị `id` nhận được (hoặc `null` nếu thiếu).
+- **`id`** phải là chuỗi khác rỗng. Thiếu/sai kiểu → INVALID_INPUT, trả lại giá trị `id` nhận được. `id` dùng `null` nếu thiếu hoặc là số nguyên vượt giới hạn chuyển đổi của Python.
+- Số tiền nguyên vượt giới hạn chuyển đổi của Python được nhận diện khi đọc JSON. Đơn chứa trường số tiền đó trả INVALID_INPUT và các đơn còn lại tiếp tục được xử lý.
 - **`id` trùng:** đơn đầu tiên được tính bình thường, các đơn sau cùng id trả INVALID_INPUT (nhất quán với quy tắc "giữ dòng đầu" của Bài 1, và để mỗi id trong đầu ra ứng với đúng một kết quả).
 - Phần tử không phải object → `{"id": null, "error": "INVALID_INPUT"}`, vẫn xử lý tiếp các phần tử khác.
 - Toàn bộ đầu vào không phải JSON hợp lệ hoặc không phải mảng → không có phần tử nào để trả về, nên ghi lỗi ra stderr và exit code 2.

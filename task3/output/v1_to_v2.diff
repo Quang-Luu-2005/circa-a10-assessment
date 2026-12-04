@@ -1,5 +1,5 @@
 diff --git a/task2/source/checkout_v1.py b/task3/source/checkout_v2.py
-index 8a2c184..974d2b5 100644
+index e64611c..4c37dc6 100644
 --- a/task2/source/checkout_v1.py
 +++ b/task3/source/checkout_v2.py
 @@ -1,3 +1,20 @@
@@ -38,9 +38,9 @@ index 8a2c184..974d2b5 100644
 
  VOUCHER_DISCOUNT = 0
  INVALID_INPUT = "INVALID_INPUT"
-@@ -16,17 +33,20 @@ INVALID_INPUT = "INVALID_INPUT"
+@@ -25,17 +42,20 @@ def parse_input_integer(token):
 
- # Hàm hỗ trợ
+
  def is_valid_amount(value):
 +    # type(...) is int: loại bool (bool là lớp con của int trong Python), float (kể cả 1.0), str, None.
      return type(value) is int and MIN_AMOUNT <= value <= MAX_AMOUNT
@@ -64,7 +64,7 @@ index 8a2c184..974d2b5 100644
      final_shipping = 0 if subtotal >= FREE_SHIPPING_THRESHOLD else shipping
      return {
          "automatic_discount": discount,
-@@ -38,6 +58,7 @@ def compute(subtotal, shipping):
+@@ -47,6 +67,7 @@ def compute(subtotal, shipping):
 
  # Hàm chính
  def process(items):
@@ -72,7 +72,7 @@ index 8a2c184..974d2b5 100644
      results = []
      seen_ids = set()
      for item in items:
-@@ -48,11 +69,12 @@ def process(items):
+@@ -57,11 +78,12 @@ def process(items):
          id_ok = isinstance(order_id, str) and order_id != "" and order_id not in seen_ids
          if isinstance(order_id, str):
              seen_ids.add(order_id)

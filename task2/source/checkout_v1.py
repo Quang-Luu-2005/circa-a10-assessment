@@ -15,6 +15,15 @@ INVALID_INPUT = "INVALID_INPUT"
 
 
 # Hàm hỗ trợ
+def parse_input_integer(token):
+    try:
+        return int(token)
+    except ValueError:
+        # Bộ đọc JSON chỉ chuyển các token số nguyên hợp lệ vào đây.
+        # Dùng None khi token vượt giới hạn chuyển đổi của Python.
+        return None
+
+
 def is_valid_amount(value):
     return type(value) is int and MIN_AMOUNT <= value <= MAX_AMOUNT
 
@@ -61,9 +70,9 @@ def main(argv):
     try:
         if len(argv) > 1:
             with open(argv[1], encoding="utf-8") as f:
-                items = json.load(f)
+                items = json.load(f, parse_int=parse_input_integer)
         else:
-            items = json.load(sys.stdin)
+            items = json.load(sys.stdin, parse_int=parse_input_integer)
     except (OSError, ValueError) as e:
         print(f"Không đọc được đầu vào JSON: {e}", file=sys.stderr)
         return 2
