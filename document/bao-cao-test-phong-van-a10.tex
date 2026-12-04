@@ -1,0 +1,299 @@
+% Biên dịch bằng XeLaTeX: xelatex -interaction=nonstopmode bao-cao-test-phong-van-a10.tex
+% Bố cục dựa trên lớp article. Mẫu tham khảo:
+% https://www.overleaf.com/latex/templates/simple-report/xttmdbmftwqc
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,left=22mm,right=22mm,top=17mm,bottom=16mm,
+  includeheadfoot,headheight=15pt,headsep=10pt,footskip=21pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{Noto Sans}{\setsansfont{Noto Sans}}{\setsansfont{Arial}}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,booktabs,tabularx,array}
+\usepackage{xcolor,fancyhdr,titlesec}
+\usepackage[unicode,pdfencoding=auto,colorlinks=true]{hyperref}
+
+\definecolor{Ink}{HTML}{192B3A}
+\definecolor{Accent}{HTML}{12605E}
+\definecolor{Muted}{HTML}{52616D}
+\hypersetup{
+  pdftitle={Báo cáo bài test phỏng vấn A10},
+  pdfsubject={Cách giải và kết quả ba bài},
+  linkcolor=Accent,
+  urlcolor=Accent
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\raggedright
+
+\titleformat{\section}{\Large\sffamily\bfseries\color{Ink}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{Accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{Accent} BÀI TEST PHỎNG VẤN A10}
+\fancyfoot[L]{\sffamily\small\color{Muted} circa-a10-assessment}
+\fancyfoot[R]{\sffamily\small\color{Muted} \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\field}[1]{\texttt{#1}}
+\newcommand{\datafile}[2]{%
+  \href{https://github.com/Quang-Luu-2005/circa-a10-assessment/blob/7baa99bece0628ee639dd8e41321dcfff2282651/#1}{\code{#2}}}
+\newcommand{\tabnote}[1]{\par\smallskip{\footnotesize\color{Muted}#1}\par}
+
+\begin{document}
+\color{Ink}
+
+{\sffamily\bfseries\fontsize{27}{32}\selectfont Báo cáo bài test phỏng vấn A10\par}
+\vspace{5mm}
+
+\section*{Bài 1. Lọc đơn hàng và tính doanh thu}
+
+\subsection*{Xác định dòng hợp lệ}
+
+Đọc \code{orders.csv} từ trên xuống, tính hàng tiêu đề là dòng 1. Một dòng
+hợp lệ khi mã đơn xuất hiện lần đầu, trạng thái là \field{COMPLETED}, số
+tiền là số nguyên không âm và tiền tệ là VND hoặc USD. Giá trị 0 là hợp lệ.
+
+Đối với dòng không hợp lệ, ghi lý do đầu tiên thỏa mãn theo thứ tự sau.
+Một mã đơn được ghi nhận là đã xuất hiện ngay từ dòng đầu, kể cả khi
+dòng đó bị loại vì lý do khác.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}rYlr@{}}
+\toprule
+\textbf{Ưu tiên} & \textbf{Điều kiện loại} & \textbf{Lý do} & \textbf{Số dòng} \\
+\midrule
+1 & Đã gặp mã đơn ở dòng trước & \field{DUPLICATE} & 5 \\
+2 & Trạng thái khác \field{COMPLETED} & \field{STATUS} & 22 \\
+3 & Ô số tiền trống & \field{MISSING\_AMOUNT} & 1 \\
+4 & Số tiền âm & \field{NEGATIVE\_AMOUNT} & 1 \\
+5 & Tiền tệ khác VND và USD & \field{CURRENCY} & 1 \\
+\midrule
+& \textbf{Tổng số dòng bị loại} & & \textbf{30} \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection*{Lọc và ghi kết quả}
+
+Giữ nguyên số tiền của đơn VND và nhân số tiền của đơn USD với 25.000.
+Ví dụ, O006 ở dòng 16 có 30 USD nên được ghi doanh thu 750.000 VND.
+O030 ở dòng 37 có số tiền 0 và vẫn được giữ. O012 ở dòng 35 bị loại do
+thiếu tiền. Dòng 40 có cùng mã O012 nên bị loại do trùng.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{31mm}YY@{}}
+\toprule
+\textbf{File đầu ra} & \textbf{Nội dung} & \textbf{Kết quả} \\
+\midrule
+\datafile{task1/output/clean.csv}{clean.csv} &
+Mã đơn, mã khách hàng, doanh thu VND &
+20 đơn hợp lệ \\
+\datafile{task1/output/excluded.csv}{excluded.csv} &
+Số dòng gốc, mã đơn, lý do loại &
+30 dòng bị loại \\
+\datafile{task1/output/summary.json}{summary.json} &
+Số đơn hợp lệ, tổng doanh thu, doanh thu từng khách &
+11.010.000 VND. C07 đứng đầu với 2.140.000 VND. \\
+\bottomrule
+\end{tabularx}
+}
+
+Đối chiếu lại, \(20+30=50\) dòng. Tổng doanh thu của 20 đơn trong
+\code{clean.csv} bằng tổng doanh thu theo khách hàng trong \code{summary.json}.
+Báo cáo nháp ghi 23.420.160 VND do cộng trực tiếp cột số tiền trước khi lọc
+và quy đổi.
+
+\newpage
+\section*{Bài 2. Tính thanh toán v1}
+
+\subsection*{Công thức tổng quát}
+
+Gọi \(s\) là \field{subtotal} và \(h\) là phí giao hàng đầu vào. Giảm tự
+động là \(D\), phí giao hàng sau ưu đãi là \(H\) và tổng thanh toán là
+\(T\). Tất cả tính bằng VND. Khoản giảm voucher luôn bằng 0.
+\[
+D=
+\begin{cases}
+0, & s\le 600\,000\\
+\min(\lfloor 8s/100\rfloor,115\,000), & s>600\,000
+\end{cases}
+\quad
+H=
+\begin{cases}
+0, & s\ge 1\,200\,000\\
+h, & s<1\,200\,000
+\end{cases}
+\quad
+T=s-D+H.
+\]
+
+\subsection*{Mã giả}
+
+Mã đơn phải là chuỗi khác rỗng và chưa xuất hiện. Ghi nhận mã chuỗi ngay khi
+đọc đơn. \(s\) và \(h\) phải là số nguyên từ 0 đến 1.000.000.000.
+{\small
+\begin{verbatim}
+result <- []
+FOR each row in the input array:
+    IF the row fails validation:
+        APPEND {id, error: INVALID_INPUT} and CONTINUE
+    D <- 0 if subtotal <= 600000 else min(subtotal * 8 // 100, 115000)
+    H <- 0 if subtotal >= 1200000 else shipping
+    APPEND {id, automatic_discount: D, voucher_discount: 0,
+            shipping: H, total: subtotal - D + H}
+RETURN the result array
+\end{verbatim}
+}
+
+\subsection*{Kết quả mẫu của đề}
+
+Cả ba đơn trong \datafile{task2/input/sample_v1.json}{sample_v1.json}
+có phí giao hàng đầu vào 30.000 VND và đều dưới ngưỡng giảm giá.
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{Mã đơn} & \textbf{Subtotal} & \textbf{Giảm tự động} & \textbf{Phí sau ưu đãi} & \textbf{Tổng} \\
+\midrule
+S1 & 0 & 0 & 30.000 & 30.000 \\
+S2 & 1 & 0 & 30.000 & 30.001 \\
+S3 & 599.999 & 0 & 30.000 & 629.999 \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection*{Mẫu bổ sung và cách các ca chạy}
+
+\datafile{task2/input/my_sample_v1.json}{my_sample_v1.json} có 33 ca,
+gồm 16 ca hợp lệ và 17 ca trả \field{INVALID\_INPUT}. Các ví dụ tính tiền
+trong bảng dùng phí giao hàng đầu vào 30.000 VND.
+{\small
+\begin{tabularx}{\linewidth}{@{}P{36mm}Y@{}}
+\toprule
+\textbf{Nhóm ca} & \textbf{Đầu vào và kết quả chạy} \\
+\midrule
+Đơn thường và làm tròn &
+\(s=950\,000\) giảm 76.000, tổng 904.000. Với \(s=612\,345\), giảm
+48.987 sau làm tròn xuống, tổng 593.358. \\
+Ngưỡng giảm &
+\(s=600\,000\) chưa giảm. Tăng lên 600.001 thì giảm 48.000. \\
+Miễn phí giao hàng &
+\(s=1\,199\,999\) còn phí 30.000. Tại 1.200.000, phí bằng 0.
+Với \(s=1\,250\,000\), tổng sau giảm là 1.150.000 và phí vẫn bằng 0. \\
+Trần giảm &
+Với \(s\) lần lượt là 1.437.499, 1.437.500 và 1.437.501,
+khoản giảm lần lượt là 114.999, 115.000 và 115.000. \\
+Đầu vào lỗi &
+Phí giao hàng $-1$, số tiền vượt 1.000.000.000, giá trị \field{"NaN"},
+boolean, số thập phân và trường bị thiếu đều trả \field{INVALID\_INPUT}.
+Mã trùng ở lần sau cũng trả lỗi. \\
+\bottomrule
+\end{tabularx}
+}
+\tabnote{Kết quả đầy đủ nằm trong
+\datafile{task2/output/sample_v1_output.json}{sample_v1_output.json} và
+\datafile{task2/output/my_sample_v1_output.json}{my_sample_v1_output.json}.}
+
+\newpage
+\section*{Bài 3. Tính thanh toán v2}
+
+\subsection*{Công thức tổng quát}
+
+Thêm \(e\) là \field{eligible}, tức giá trị hàng đủ điều kiện giảm giá.
+\(e\) bắt buộc là số nguyên và \(0\le e\le s\). Khoản giảm \(D\) dùng
+\(e\), còn phí giao hàng \(H\) và tổng thanh toán \(T\) vẫn dùng \(s\).
+Voucher bằng 0.
+\[
+D=
+\begin{cases}
+0, & e\le 600\,000\\
+\min(\lfloor 8e/100\rfloor,115\,000), & e>600\,000
+\end{cases}
+\quad
+H=
+\begin{cases}
+0, & s\ge 1\,200\,000\\
+h, & s<1\,200\,000
+\end{cases}
+\quad
+T=s-D+H.
+\]
+
+\subsection*{Mã giả}
+
+Áp dụng kiểm tra như v1, sau đó kiểm tra thêm kiểu và miền giá trị của
+\field{eligible}.
+{\small
+\begin{verbatim}
+result <- []
+FOR each row in the input array:
+    IF the row fails v1 validation OR eligible is not an integer
+       OR eligible is outside [0, subtotal]:
+        APPEND {id, error: INVALID_INPUT} and CONTINUE
+    D <- 0 if eligible <= 600000 else min(eligible * 8 // 100, 115000)
+    H <- 0 if subtotal >= 1200000 else shipping
+    APPEND {id, automatic_discount: D, voucher_discount: 0,
+            shipping: H, total: subtotal - D + H}
+RETURN the result array
+\end{verbatim}
+}
+
+\subsection*{Kết quả mẫu của đề}
+
+Trong \datafile{task3/input/sample_v2.json}{sample_v2.json}, cả ba đơn có
+\field{eligible} bằng \field{subtotal} và phí đầu vào là 30.000 VND.
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\textbf{Mã đơn} & \textbf{Subtotal} & \textbf{Eligible} & \textbf{Giảm tự động} &
+\textbf{Phí sau ưu đãi} & \textbf{Tổng} \\
+\midrule
+S1 & 0 & 0 & 0 & 30.000 & 30.000 \\
+S2 & 1 & 1 & 0 & 30.000 & 30.001 \\
+S3 & 599.999 & 599.999 & 0 & 30.000 & 629.999 \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection*{Mẫu bổ sung và cách các ca chạy}
+
+\datafile{task3/input/my_sample_v2.json}{my_sample_v2.json} có 60 ca.
+33 ca đầu đối chiếu với v1 và cho kết quả giống nhau. 27 ca sau kiểm tra
+riêng \field{eligible}. Toàn bộ file có 29 ca trả \field{INVALID\_INPUT}.
+Các ví dụ tính tiền trong bảng dùng phí giao hàng đầu vào 30.000 VND.
+{\small
+\begin{tabularx}{\linewidth}{@{}P{36mm}Y@{}}
+\toprule
+\textbf{Nhóm ca} & \textbf{Đầu vào và kết quả chạy} \\
+\midrule
+Giảm trên phần đủ điều kiện &
+Với \(s=1\,300\,000\), \(e=500\,000\) cho tổng 1.300.000.
+Tăng \(e\) lên 700.000 thì giảm 56.000 và tổng là 1.244.000. \\
+Ngưỡng và trần giảm &
+\(e=599\,999\) và \(e=600\,000\) chưa giảm, còn \(e=600\,001\) giảm
+48.000. Khi \(e\) tăng từ 1.437.499 lên 1.437.500 rồi 1.437.501,
+mức giảm là 114.999, 115.000 rồi 115.000. \\
+Miễn phí giao hàng &
+Giữ \(e=700\,000\), tăng \(s\) từ 1.199.999 lên 1.200.000 thì phí
+đổi từ 30.000 xuống 0. Tổng tại ngưỡng là 1.144.000. \\
+\field{eligible} không hợp lệ &
+Thiếu trường, số âm, \(e>s\), hoặc sai kiểu như \field{"NaN"}, mảng
+hay số thập phân đều trả \field{INVALID\_INPUT}. \\
+\bottomrule
+\end{tabularx}
+}
+\tabnote{Kết quả đầy đủ nằm trong
+\datafile{task3/output/sample_v2_output.json}{sample_v2_output.json} và
+\datafile{task3/output/my_sample_v2_output.json}{my_sample_v2_output.json}.}
+
+\end{document}
