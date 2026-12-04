@@ -8,13 +8,30 @@
 Exit code khác 0 nếu có bước nào lỗi.
 """
 import datetime
+import json
 import os
 import platform
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+TASK1_NOTEBOOK = Path(ROOT) / "task1" / "source" / "clean_orders.ipynb"
 TEST_LOG = "tests/test_run.txt"
+
+
+def run_task1_notebook(*, definitions_only=False):
+    """Chạy notebook trong repo bằng Python chuẩn, hoặc nạp hàm để kiểm thử."""
+    notebook = json.loads(TASK1_NOTEBOOK.read_text(encoding="utf-8"))
+    namespace = {"__file__": str(TASK1_NOTEBOOK)}
+    for cell in notebook["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        if definitions_only and "task1-functions" not in cell.get("metadata", {}).get("tags", []):
+            continue
+        source = "".join(cell["source"])
+        exec(compile(source, f"{TASK1_NOTEBOOK.name}:{cell['id']}", "exec"), namespace)
+    return namespace
 
 
 def run(cmd, stdout_file=None, stdin_file=None):
@@ -39,13 +56,13 @@ def main():
     failed = False
 
     p = run(
-        ["task1/clean_orders.py", "task1/input/orders.csv", "task1/output"],
+        ["run_all.py", "--task1"],
         "task1/output/task1_run.txt",
     )
     failed |= p.returncode != 0
 
     for task, version in (("task2", "v1"), ("task3", "v2")):
-        script = f"{task}/checkout_{version}.py"
+        script = f"{task}/source/checkout_{version}.py"
         p = run(
             [script, f"{task}/input/sample_{version}.json"],
             f"{task}/output/sample_{version}_output.json",
@@ -73,4 +90,7 @@ def main():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    sys.exit(main())
+    if sys.argv[1:] == ["--task1"]:
+        run_task1_notebook()
+    else:
+        sys.exit(main())

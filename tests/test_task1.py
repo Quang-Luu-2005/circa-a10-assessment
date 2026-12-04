@@ -7,9 +7,11 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "task1"))
+sys.path.insert(0, ROOT)
 
-import clean_orders  # noqa: E402
+from run_all import run_task1_notebook  # noqa: E402
+
+process = run_task1_notebook(definitions_only=True)["process"]
 
 ORDERS = os.path.join(ROOT, "task1", "input", "orders.csv")
 OUTPUT = os.path.join(ROOT, "task1", "output")
@@ -20,7 +22,7 @@ def run_on_text(text):
         path = os.path.join(d, "orders.csv")
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(text)
-        return clean_orders.process(path)
+        return process(path)
 
 
 HEADER = "order_id,customer_id,status,amount,currency\n"
@@ -88,7 +90,7 @@ class TestRealData(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.clean, cls.excluded, cls.summary = clean_orders.process(ORDERS)
+        cls.clean, cls.excluded, cls.summary = process(ORDERS)
         with open(ORDERS, encoding="utf-8") as f:
             cls.raw = list(csv.DictReader(f))
 

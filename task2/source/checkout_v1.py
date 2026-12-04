@@ -1,15 +1,10 @@
-"""Bài 3 - Tính thanh toán, phiên bản v2 (thêm trường eligible).
+"""Bài 2 - Tính thanh toán, phiên bản v1.
 
 Cách chạy:
-    python task3/checkout_v2.py task3/input/sample_v2.json
-    python task3/checkout_v2.py < task3/input/sample_v2.json
+    python task2/source/checkout_v1.py task2/input/sample_v1.json
+    python task2/source/checkout_v1.py < task2/input/sample_v1.json
 
-Khác v1:
-  - Đầu vào bắt buộc có eligible: số nguyên, 0 <= eligible <= subtotal.
-  - Điều kiện giảm (> 600,000), mức 8% và trần 115,000 tính trên eligible.
-  - Miễn phí giao hàng (>= 1,200,000) và total vẫn tính trên subtotal đầy đủ.
-
-Đầu vào: mảng JSON, mỗi phần tử {id, subtotal, shipping, eligible}.
+Đầu vào: mảng JSON, mỗi phần tử {id, subtotal, shipping}.
 Đầu ra (stdout): mảng JSON cùng thứ tự, mỗi phần tử
     {id, automatic_discount, voucher_discount, shipping, total}
 hoặc {id, error: "INVALID_INPUT"} nếu phần tử đó không hợp lệ.
@@ -21,9 +16,9 @@ import sys
 MIN_AMOUNT = 0
 MAX_AMOUNT = 1_000_000_000
 
-DISCOUNT_THRESHOLD = 600_000      # giảm khi eligible > ngưỡng (lớn hơn hẳn)
-DISCOUNT_PERCENT = 8              # 8% của eligible, làm tròn xuống
-DISCOUNT_CAP = 115_000            # trần tổng giảm (voucher = 0 nên đây cũng là trần kết hợp)
+DISCOUNT_THRESHOLD = 600_000      # giảm khi subtotal > ngưỡng (lớn hơn hẳn)
+DISCOUNT_PERCENT = 8              # 8%, làm tròn xuống
+DISCOUNT_CAP = 115_000
 FREE_SHIPPING_THRESHOLD = 1_200_000  # miễn phí giao hàng khi subtotal >= ngưỡng (trước giảm)
 
 INVALID_INPUT = "INVALID_INPUT"
@@ -34,16 +29,16 @@ def is_valid_amount(value):
     return type(value) is int and MIN_AMOUNT <= value <= MAX_AMOUNT
 
 
-def automatic_discount(eligible):
-    if eligible <= DISCOUNT_THRESHOLD:
+def automatic_discount(subtotal):
+    if subtotal <= DISCOUNT_THRESHOLD:
         return 0
     # Số học nguyên để làm tròn xuống chính xác, tránh sai số của float (vd int(x * 0.08)).
-    return min(eligible * DISCOUNT_PERCENT // 100, DISCOUNT_CAP)
+    return min(subtotal * DISCOUNT_PERCENT // 100, DISCOUNT_CAP)
 
 
-def compute(subtotal, shipping, eligible):
+def compute(subtotal, shipping):
     """Tính cho một đơn đã hợp lệ."""
-    discount = automatic_discount(eligible)
+    discount = automatic_discount(subtotal)
     voucher = 0  # không áp dụng voucher
     final_shipping = 0 if subtotal >= FREE_SHIPPING_THRESHOLD else shipping
     return {
@@ -66,12 +61,11 @@ def process(items):
         id_ok = isinstance(order_id, str) and order_id != "" and order_id not in seen_ids
         if isinstance(order_id, str):
             seen_ids.add(order_id)
-        subtotal, shipping, eligible = item.get("subtotal"), item.get("shipping"), item.get("eligible")
-        if not (id_ok and is_valid_amount(subtotal) and is_valid_amount(shipping)
-                and is_valid_amount(eligible) and eligible <= subtotal):
+        subtotal, shipping = item.get("subtotal"), item.get("shipping")
+        if not (id_ok and is_valid_amount(subtotal) and is_valid_amount(shipping)):
             results.append({"id": order_id, "error": INVALID_INPUT})
             continue
-        results.append({"id": order_id, **compute(subtotal, shipping, eligible)})
+        results.append({"id": order_id, **compute(subtotal, shipping)})
     return results
 
 

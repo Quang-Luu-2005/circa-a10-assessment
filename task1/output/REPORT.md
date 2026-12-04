@@ -1,6 +1,6 @@
 # Bài 1 — Báo cáo đã sửa
 
-Kết quả do `task1/clean_orders.py` tạo ra, nằm trong `task1/output/` (`clean.csv`, `excluded.csv`, `summary.json`).
+Ba tệp `clean.csv`, `excluded.csv` và `summary.json` do [notebook Bài 1](../source/clean_orders.ipynb) tạo trong `task1/output/`.
 
 ## 1. Kết quả đúng
 

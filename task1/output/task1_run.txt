@@ -1,5 +1,24 @@
-Tổng dòng dữ liệu: 50
-Hợp lệ: 20 | Bị loại: 30 {'STATUS': 22, 'DUPLICATE': 5, 'MISSING_AMOUNT': 1, 'CURRENCY': 1, 'NEGATIVE_AMOUNT': 1}
-Doanh thu: 11,010,000 VND
-Khách doanh thu cao nhất: C07 (2,140,000 VND)
-Đã ghi kết quả vào: task1\output
+clean.csv: 20 đơn hợp lệ
+[{'order_id': 'O025', 'customer_id': 'C05', 'revenue_vnd': 370000},
+ {'order_id': 'O038', 'customer_id': 'C04', 'revenue_vnd': 190000},
+ {'order_id': 'O013', 'customer_id': 'C07', 'revenue_vnd': 860000}]
+excluded.csv: 30 dòng bị loại
+  STATUS: 22
+  DUPLICATE: 5
+  MISSING_AMOUNT: 1
+  CURRENCY: 1
+  NEGATIVE_AMOUNT: 1
+{
+  "valid_orders": 20,
+  "revenue_vnd": 11010000,
+  "revenue_by_customer": {
+    "C01": 2130000,
+    "C02": 1670000,
+    "C03": 1930000,
+    "C04": 460000,
+    "C05": 1330000,
+    "C06": 1350000,
+    "C07": 2140000
+  }
+}
+Khách có doanh thu cao nhất: C07 (2,140,000 VND)

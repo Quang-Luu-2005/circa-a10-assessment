@@ -1,16 +1,16 @@
-diff --git a/task2/checkout_v1.py b/task3/checkout_v2.py
-index b0ec0b4..3c59f59 100644
---- a/task2/checkout_v1.py
-+++ b/task3/checkout_v2.py
+diff --git a/task2/source/checkout_v1.py b/task3/source/checkout_v2.py
+index c952a0a..c9a1d03 100644
+--- a/task2/source/checkout_v1.py
++++ b/task3/source/checkout_v2.py
 @@ -1,10 +1,15 @@
 -"""Bài 2 - Tính thanh toán, phiên bản v1.
 +"""Bài 3 - Tính thanh toán, phiên bản v2 (thêm trường eligible).
  
  Cách chạy:
--    python task2/checkout_v1.py task2/input/sample_v1.json
--    python task2/checkout_v1.py < task2/input/sample_v1.json
-+    python task3/checkout_v2.py task3/input/sample_v2.json
-+    python task3/checkout_v2.py < task3/input/sample_v2.json
+-    python task2/source/checkout_v1.py task2/input/sample_v1.json
+-    python task2/source/checkout_v1.py < task2/input/sample_v1.json
++    python task3/source/checkout_v2.py task3/input/sample_v2.json
++    python task3/source/checkout_v2.py < task3/input/sample_v2.json
  
 -Đầu vào: mảng JSON, mỗi phần tử {id, subtotal, shipping}.
 +Khác v1:

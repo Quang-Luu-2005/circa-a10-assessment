@@ -1,6 +1,6 @@
 # Bài thực hành A10 — Bài làm
 
-Ngôn ngữ: **Python 3** (đã chạy thử với Python 3.12.4 trên Windows 11). Chỉ dùng thư viện chuẩn, không cần cài thêm gì.
+Ngôn ngữ: **Python 3** (đã chạy thử với Python 3.12.4 trên Windows 11). Lệnh `python run_all.py` chỉ cần thư viện chuẩn. Có thể dùng Jupyter để chạy notebook Bài 1 theo từng ô.
 
 ## Chạy nhanh
 
@@ -19,16 +19,15 @@ data/                     Dữ liệu gốc của đề
 task1/                    Làm sạch đơn hàng
   input/                  orders.csv, report.txt
   output/                 clean.csv, excluded.csv, summary.json, REPORT.md, task1_run.txt
-  clean_orders.py         Mã nguồn
-  clean_orders.ipynb      Notebook tạo ba tệp nộp
+  source/                 clean_orders.ipynb
 task2/                    Tính thanh toán v1
   input/                  sample_v1.json, examples_v1.json
   output/                 sample_v1_output.json, examples_v1_output.json
-  checkout_v1.py          Mã nguồn
+  source/                 checkout_v1.py
 task3/                    Tính thanh toán v2 với eligible
   input/                  sample_v2.json, examples_v2.json
   output/                 sample_v2_output.json, examples_v2_output.json, v1_to_v2.diff
-  checkout_v2.py          Mã nguồn
+  source/                 checkout_v2.py
 tests/                    Kiểm thử tự động và test_run.txt
 run_all.py                Chạy cả ba bài và kiểm thử
 ```
@@ -38,20 +37,19 @@ Các thư mục `input/` chứa bản sao dữ liệu gốc dùng cho từng bà
 ## Bài 1 — Làm sạch đơn hàng
 
 ```
-python task1/clean_orders.py                       # mặc định: task1/input/orders.csv -> task1/output/
-python task1/clean_orders.py <orders.csv> <thư_mục_ra>
+python run_all.py --task1
 ```
 
 Kết quả: **20 đơn hợp lệ, doanh thu 11,010,000 VND** (báo cáo nháp ghi 23,420,160). Khách doanh thu cao nhất: **C07 – 2,140,000 VND**, chỉ hơn C01 10,000 VND.
 Giải thích đầy đủ (sai sót, cầu nối số liệu, lợi nhuận, ngân sách, dữ liệu cần thêm, cách đối chiếu) trong [báo cáo Bài 1](task1/output/REPORT.md).
 
-Bạn cũng có thể mở [notebook Bài 1](task1/clean_orders.ipynb) trong Jupyter, chọn kernel Python 3 và chạy **Run All** để tạo ba file nộp.
+Bạn cũng có thể mở [notebook Bài 1](task1/source/clean_orders.ipynb) trong Jupyter, chọn kernel Python 3 và chạy **Run All** để tạo ba file nộp.
 
 ## Bài 2 — Thanh toán v1
 
 ```
-python task2/checkout_v1.py task2/input/sample_v1.json
-python task2/checkout_v1.py < task2/input/sample_v1.json
+python task2/source/checkout_v1.py task2/input/sample_v1.json
+python task2/source/checkout_v1.py < task2/input/sample_v1.json
 ```
 
 Đọc mảng JSON `[{id, subtotal, shipping}, ...]` từ file (tham số đầu tiên) hoặc stdin; in mảng JSON ra stdout.
@@ -69,8 +67,8 @@ Kết quả `sample_v1.json`: S1 → 30,000; S2 → 30,001; S3 → 629,999 (599,
 ## Bài 3 — Thanh toán v2 (thêm `eligible`)
 
 ```
-python task3/checkout_v2.py task3/input/sample_v2.json
-python task3/checkout_v2.py < task3/input/sample_v2.json
+python task3/source/checkout_v2.py task3/input/sample_v2.json
+python task3/source/checkout_v2.py < task3/input/sample_v2.json
 ```
 
 Xem [kết quả trên dữ liệu mẫu](task3/output/sample_v2_output.json), [kết quả kiểm tra trường hợp biên](task3/output/examples_v2_output.json) và [diff từ v1 sang v2](task3/output/v1_to_v2.diff).
