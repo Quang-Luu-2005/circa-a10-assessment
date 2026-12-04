@@ -10,37 +10,48 @@ Từ thư mục chứa file README này:
 python run_all.py
 ```
 
-Lệnh này chạy cả 3 bài, lưu kết quả thực tế vào `results/`, chạy toàn bộ 53 kiểm thử và trả exit code khác 0 nếu có lỗi.
+Lệnh này chạy cả ba bài, lưu kết quả vào `output/` của từng bài, chạy 53 kiểm thử và trả mã thoát khác 0 nếu có lỗi.
 
 ## Cấu trúc
 
 ```
-data/                    Dữ liệu đề (orders.csv, report.txt, sample_v1/v2.json) + ví dụ biên tự tạo (examples_v1/v2.json)
-task1/clean_orders.py    Bài 1: làm sạch dữ liệu
-task1/output/            Bài 1: clean.csv, excluded.csv, summary.json  ← file nộp
-task1/REPORT.md          Bài 1: báo cáo đã sửa, giải thích sai sót, cách đối chiếu
-checkout/checkout_v1.py  Bài 2: tính thanh toán v1
-checkout/checkout_v2.py  Bài 3: tính thanh toán v2 (thêm eligible)
-tests/                   Kiểm thử tự động (unittest)
-results/                 Kết quả chạy thực tế (được tạo lại bởi run_all.py)
-run_all.py               Chạy tất cả
+data/                     Dữ liệu gốc của đề
+task1/                    Làm sạch đơn hàng
+  input/                  orders.csv, report.txt
+  output/                 clean.csv, excluded.csv, summary.json, REPORT.md, task1_run.txt
+  clean_orders.py         Mã nguồn
+  clean_orders.ipynb      Notebook tạo ba tệp nộp
+task2/                    Tính thanh toán v1
+  input/                  sample_v1.json, examples_v1.json
+  output/                 sample_v1_output.json, examples_v1_output.json
+  checkout_v1.py          Mã nguồn
+task3/                    Tính thanh toán v2 với eligible
+  input/                  sample_v2.json, examples_v2.json
+  output/                 sample_v2_output.json, examples_v2_output.json, v1_to_v2.diff
+  checkout_v2.py          Mã nguồn
+tests/                    Kiểm thử tự động và test_run.txt
+run_all.py                Chạy cả ba bài và kiểm thử
 ```
+
+Các thư mục `input/` chứa bản sao dữ liệu gốc dùng cho từng bài. Bài 2 và Bài 3 có thêm dữ liệu ví dụ để kiểm tra các trường hợp biên.
 
 ## Bài 1 — Làm sạch đơn hàng
 
 ```
-python task1/clean_orders.py                       # mặc định: data/orders.csv -> task1/output/
+python task1/clean_orders.py                       # mặc định: task1/input/orders.csv -> task1/output/
 python task1/clean_orders.py <orders.csv> <thư_mục_ra>
 ```
 
 Kết quả: **20 đơn hợp lệ, doanh thu 11,010,000 VND** (báo cáo nháp ghi 23,420,160). Khách doanh thu cao nhất: **C07 – 2,140,000 VND**, chỉ hơn C01 10,000 VND.
-Giải thích đầy đủ (sai sót, cầu nối số liệu, lợi nhuận, ngân sách, dữ liệu cần thêm, cách đối chiếu) trong **[task1/REPORT.md](task1/REPORT.md)**.
+Giải thích đầy đủ (sai sót, cầu nối số liệu, lợi nhuận, ngân sách, dữ liệu cần thêm, cách đối chiếu) trong [báo cáo Bài 1](task1/output/REPORT.md).
+
+Bạn cũng có thể mở [notebook Bài 1](task1/clean_orders.ipynb) trong Jupyter, chọn kernel Python 3 và chạy **Run All** để tạo ba file nộp.
 
 ## Bài 2 — Thanh toán v1
 
 ```
-python checkout/checkout_v1.py data/sample_v1.json
-python checkout/checkout_v1.py < data/sample_v1.json
+python task2/checkout_v1.py task2/input/sample_v1.json
+python task2/checkout_v1.py < task2/input/sample_v1.json
 ```
 
 Đọc mảng JSON `[{id, subtotal, shipping}, ...]` từ file (tham số đầu tiên) hoặc stdin; in mảng JSON ra stdout.
@@ -53,16 +64,16 @@ python checkout/checkout_v1.py < data/sample_v1.json
 | Tổng | `subtotal - automatic_discount - voucher_discount + shipping_sau_miễn` |
 | Kiểm tra đầu vào | `subtotal`, `shipping` phải là `int` thật (không bool/float/chuỗi/null), `0..1,000,000,000` |
 
-Kết quả `sample_v1.json`: S1 → 30,000; S2 → 30,001; S3 → 629,999 (599,999 chưa vượt 600,000 nên không giảm). Xem `results/sample_v1_output.json` và `results/examples_v1_output.json` (các giá trị biên, đầu vào lỗi).
+Kết quả `sample_v1.json`: S1 → 30,000; S2 → 30,001; S3 → 629,999 (599,999 chưa vượt 600,000 nên không giảm). Xem [kết quả trên dữ liệu mẫu](task2/output/sample_v1_output.json) và [kết quả kiểm tra trường hợp biên](task2/output/examples_v1_output.json).
 
 ## Bài 3 — Thanh toán v2 (thêm `eligible`)
 
 ```
-python checkout/checkout_v2.py data/sample_v2.json
-python checkout/checkout_v2.py < data/sample_v2.json
+python task3/checkout_v2.py task3/input/sample_v2.json
+python task3/checkout_v2.py < task3/input/sample_v2.json
 ```
 
-**Phần thay đổi so với v1** (diff đầy đủ: `results/v1_to_v2.diff`):
+Xem [kết quả trên dữ liệu mẫu](task3/output/sample_v2_output.json), [kết quả kiểm tra trường hợp biên](task3/output/examples_v2_output.json) và [diff từ v1 sang v2](task3/output/v1_to_v2.diff).
 
 | | v1 | v2 |
 |---|---|---|
@@ -89,7 +100,7 @@ python -m unittest discover -s tests -v
 | `tests/test_checkout_v1.py` | 16 | Bảng giá trị biên tính tay, làm tròn so với phân số chính xác, mọi kiểu dữ liệu sai, id thiếu/trùng, một đơn lỗi không làm dừng mảng, 20,000 đầu vào ngẫu nhiên kiểm tra bất biến, CLI (file, stdin, mảng rỗng, JSON hỏng) |
 | `tests/test_checkout_v2.py` | 15 | Quy tắc eligible, kiểm tra eligible, hồi quy so với v1, CLI |
 
-Kết quả chạy thực tế: `results/test_run.txt` — **53 tests, OK**.
+Cả 53 kiểm thử đều đạt. [Log kiểm thử](tests/test_run.txt)
 
 ## Tôi đã kiểm tra kết quả như thế nào
 
@@ -122,4 +133,5 @@ Kết quả chạy thực tế: `results/test_run.txt` — **53 tests, OK**.
 Bài làm được thực hiện với sự hỗ trợ của Claude Code (trợ lý lập trình AI của Anthropic):
 - AI hỗ trợ phân tích đề, liệt kê các điểm dễ sai (bool là lớp con của `int` trong Python, `1.0` là float, ngưỡng `>` và `>=`, quy đổi USD làm đổi thứ hạng khách hàng) và các chỗ đề chưa nói rõ (id trùng/thiếu, đầu vào không phải mảng).
 - AI viết bản đầu của mã nguồn, kiểm thử, báo cáo và README.
-- Tính đúng đắn không dựa vào việc "AI nói đúng": mọi con số được kiểm chứng bằng cách chạy chương trình, đối chiếu với giá trị tính tay, cầu nối số liệu và mutation test ở trên. Toàn bộ output trong `results/` là kết quả chạy thật.
+- ChatGPT hỗ trợ tạo notebook Bài 1 và sắp xếp dữ liệu đầu vào, kết quả theo từng bài.
+- Tính đúng đắn không dựa vào việc "AI nói đúng": mọi con số được kiểm chứng bằng cách chạy chương trình, đối chiếu với giá trị tính tay, cầu nối số liệu và mutation test ở trên. Các tệp đầu ra trong thư mục `output/` của từng bài được tạo khi chạy chương trình.

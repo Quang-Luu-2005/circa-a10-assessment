@@ -7,12 +7,12 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "checkout"))
+sys.path.insert(0, ROOT)
 
-import checkout_v1 as v1  # noqa: E402
+from task2 import checkout_v1 as v1  # noqa: E402
 
-SCRIPT = os.path.join(ROOT, "checkout", "checkout_v1.py")
-SAMPLE = os.path.join(ROOT, "data", "sample_v1.json")
+SCRIPT = os.path.join(ROOT, "task2", "checkout_v1.py")
+SAMPLE = os.path.join(ROOT, "task2", "input", "sample_v1.json")
 
 
 def one(subtotal, shipping=30_000, **extra):

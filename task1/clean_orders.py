@@ -3,7 +3,7 @@
 Cách chạy (từ thư mục submission/):
     python task1/clean_orders.py [orders.csv] [thư_mục_kết_quả]
 
-Mặc định: đọc data/orders.csv, ghi clean.csv, excluded.csv, summary.json vào task1/output/.
+Mặc định: đọc task1/input/orders.csv, ghi clean.csv, excluded.csv, summary.json vào task1/output/.
 """
 import csv
 import json
@@ -116,7 +116,7 @@ def write_outputs(out_dir, clean, excluded, summary):
 
 def main(argv):
     here = os.path.dirname(os.path.abspath(__file__))
-    csv_path = argv[1] if len(argv) > 1 else os.path.join(here, "..", "data", "orders.csv")
+    csv_path = argv[1] if len(argv) > 1 else os.path.join(here, "input", "orders.csv")
     out_dir = argv[2] if len(argv) > 2 else os.path.join(here, "output")
     clean, excluded, summary = process(csv_path)
     write_outputs(out_dir, clean, excluded, summary)

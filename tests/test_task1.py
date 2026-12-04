@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "task1"))
 
 import clean_orders  # noqa: E402
 
-ORDERS = os.path.join(ROOT, "data", "orders.csv")
+ORDERS = os.path.join(ROOT, "task1", "input", "orders.csv")
 OUTPUT = os.path.join(ROOT, "task1", "output")
 
 

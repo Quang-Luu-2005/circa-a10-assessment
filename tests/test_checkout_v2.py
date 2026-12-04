@@ -7,13 +7,13 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "checkout"))
+sys.path.insert(0, ROOT)
 
-import checkout_v1 as v1  # noqa: E402
-import checkout_v2 as v2  # noqa: E402
+from task2 import checkout_v1 as v1  # noqa: E402
+from task3 import checkout_v2 as v2  # noqa: E402
 
-SCRIPT = os.path.join(ROOT, "checkout", "checkout_v2.py")
-SAMPLE = os.path.join(ROOT, "data", "sample_v2.json")
+SCRIPT = os.path.join(ROOT, "task3", "checkout_v2.py")
+SAMPLE = os.path.join(ROOT, "task3", "input", "sample_v2.json")
 
 INVALID = {"id": "X", "error": "INVALID_INPUT"}
 
@@ -118,7 +118,7 @@ class TestRegressionAgainstV1(unittest.TestCase):
         ])
 
     def test_sample_files_agree(self):
-        with open(os.path.join(ROOT, "data", "sample_v1.json"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "task2", "input", "sample_v1.json"), encoding="utf-8") as f:
             s1 = json.load(f)
         with open(SAMPLE, encoding="utf-8") as f:
             s2 = json.load(f)
