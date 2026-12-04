@@ -57,7 +57,7 @@ class TestEligibleValidation(unittest.TestCase):
         self.assertEqual(v2.process([{"id": "X", "subtotal": 1, "shipping": 1}]), [INVALID])
 
     def test_bad_eligible_values(self):
-        for bad in [True, False, None, "5", 5.0, -1, [], {}]:
+        for bad in [True, False, None, "5", 5.0, -1, [], {}, float("nan")]:
             with self.subTest(eligible=bad):
                 self.assertEqual(one(100, bad), INVALID)
 
@@ -71,6 +71,8 @@ class TestEligibleValidation(unittest.TestCase):
 
     def test_v1_rules_still_validated(self):
         self.assertEqual(one(100, 50, shipping=True), INVALID)
+        self.assertEqual(one(100, 50, shipping=float("nan")), INVALID)
+        self.assertEqual(one(float("nan"), 0), INVALID)
         self.assertEqual(one(1_000_000_001, 0), INVALID)
 
     def test_mixed_batch_keeps_order_and_ids(self):

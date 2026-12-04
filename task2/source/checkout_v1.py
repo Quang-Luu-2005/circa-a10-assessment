@@ -1,56 +1,43 @@
-"""Bài 2 - Tính thanh toán, phiên bản v1.
-
-Cách chạy:
-    python task2/source/checkout_v1.py task2/input/sample_v1.json
-    python task2/source/checkout_v1.py < task2/input/sample_v1.json
-
-Đầu vào: mảng JSON, mỗi phần tử {id, subtotal, shipping}.
-Đầu ra (stdout): mảng JSON cùng thứ tự, mỗi phần tử
-    {id, automatic_discount, voucher_discount, shipping, total}
-hoặc {id, error: "INVALID_INPUT"} nếu phần tử đó không hợp lệ.
-Nếu toàn bộ đầu vào không phải JSON hoặc không phải mảng: ghi lỗi ra stderr, exit code 2.
-"""
 import json
 import sys
 
+# Hằng số
 MIN_AMOUNT = 0
 MAX_AMOUNT = 1_000_000_000
 
-DISCOUNT_THRESHOLD = 600_000      # giảm khi subtotal > ngưỡng (lớn hơn hẳn)
-DISCOUNT_PERCENT = 8              # 8%, làm tròn xuống
+DISCOUNT_THRESHOLD = 600_000
+DISCOUNT_PERCENT = 8
 DISCOUNT_CAP = 115_000
-FREE_SHIPPING_THRESHOLD = 1_200_000  # miễn phí giao hàng khi subtotal >= ngưỡng (trước giảm)
+FREE_SHIPPING_THRESHOLD = 1_200_000
 
+VOUCHER_DISCOUNT = 0
 INVALID_INPUT = "INVALID_INPUT"
 
 
+# Hàm hỗ trợ
 def is_valid_amount(value):
-    # type(...) is int: loại bool (bool là lớp con của int trong Python), float (kể cả 1.0), str, None.
     return type(value) is int and MIN_AMOUNT <= value <= MAX_AMOUNT
 
 
 def automatic_discount(subtotal):
     if subtotal <= DISCOUNT_THRESHOLD:
         return 0
-    # Số học nguyên để làm tròn xuống chính xác, tránh sai số của float (vd int(x * 0.08)).
     return min(subtotal * DISCOUNT_PERCENT // 100, DISCOUNT_CAP)
 
 
 def compute(subtotal, shipping):
-    """Tính cho một đơn đã hợp lệ."""
     discount = automatic_discount(subtotal)
-    voucher = 0  # không áp dụng voucher
     final_shipping = 0 if subtotal >= FREE_SHIPPING_THRESHOLD else shipping
     return {
         "automatic_discount": discount,
-        "voucher_discount": voucher,
+        "voucher_discount": VOUCHER_DISCOUNT,
         "shipping": final_shipping,
-        "total": subtotal - discount - voucher + final_shipping,
+        "total": subtotal - discount - VOUCHER_DISCOUNT + final_shipping,
     }
 
 
+# Hàm chính
 def process(items):
-    """Xử lý mọi phần tử; một phần tử lỗi không làm dừng các phần tử khác."""
     results = []
     seen_ids = set()
     for item in items:
@@ -69,6 +56,7 @@ def process(items):
     return results
 
 
+# Chạy từ dòng lệnh
 def main(argv):
     try:
         if len(argv) > 1:

@@ -62,7 +62,9 @@ class TestRules(unittest.TestCase):
 
 
 class TestValidation(unittest.TestCase):
-    BAD_VALUES = [True, False, None, "100", "", 1.0, 100.5, -1, 1_000_000_001, [], {}, 1e3]
+    BAD_VALUES = [
+        True, False, None, "100", "", 1.0, 100.5, -1, 1_000_000_001, [], {}, 1e3, float("nan"),
+    ]
 
     def test_bad_subtotal(self):
         for bad in self.BAD_VALUES:

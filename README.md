@@ -21,18 +21,18 @@ task1/                    Làm sạch đơn hàng
   output/                 clean.csv, excluded.csv, summary.json, REPORT.md, task1_run.txt
   source/                 clean_orders.ipynb
 task2/                    Tính thanh toán v1
-  input/                  sample_v1.json, examples_v1.json
-  output/                 sample_v1_output.json, examples_v1_output.json
+  input/                  sample_v1.json, my_sample_v1.json
+  output/                 sample_v1_output.json, my_sample_v1_output.json
   source/                 checkout_v1.py
 task3/                    Tính thanh toán v2 với eligible
-  input/                  sample_v2.json, examples_v2.json
-  output/                 sample_v2_output.json, examples_v2_output.json, v1_to_v2.diff
+  input/                  sample_v2.json, my_sample_v2.json
+  output/                 sample_v2_output.json, my_sample_v2_output.json, v1_to_v2.diff
   source/                 checkout_v2.py
 tests/                    Kiểm thử tự động và test_run.txt
 run_all.py                Chạy cả ba bài và kiểm thử
 ```
 
-Các thư mục `input/` chứa bản sao dữ liệu gốc dùng cho từng bài. Bài 2 và Bài 3 có thêm dữ liệu ví dụ để kiểm tra các trường hợp biên.
+Các thư mục `input/` chứa bản sao dữ liệu gốc dùng cho từng bài. [Ví dụ v1](task2/input/my_sample_v1.json) và [ví dụ v2](task3/input/my_sample_v2.json) bao gồm đầu vào thông thường, các giá trị ở hai phía của ngưỡng và dữ liệu sai kiểu. Trong JSON, `"NaN"` là một chuỗi và được kiểm tra như đầu vào sai kiểu. Bộ kiểm thử Python cũng kiểm tra giá trị `float("nan")`.
 
 ## Bài 1 — Làm sạch đơn hàng
 
@@ -62,7 +62,7 @@ python task2/source/checkout_v1.py < task2/input/sample_v1.json
 | Tổng | `subtotal - automatic_discount - voucher_discount + shipping_sau_miễn` |
 | Kiểm tra đầu vào | `subtotal`, `shipping` phải là `int` thật (không bool/float/chuỗi/null), `0..1,000,000,000` |
 
-Kết quả `sample_v1.json`: S1 → 30,000; S2 → 30,001; S3 → 629,999 (599,999 chưa vượt 600,000 nên không giảm). Xem [kết quả trên dữ liệu mẫu](task2/output/sample_v1_output.json) và [kết quả kiểm tra trường hợp biên](task2/output/examples_v1_output.json).
+Kết quả `sample_v1.json`: S1 → 30,000; S2 → 30,001; S3 → 629,999 (599,999 chưa vượt 600,000 nên không giảm). Xem [kết quả trên dữ liệu mẫu](task2/output/sample_v1_output.json) và [kết quả kiểm tra trường hợp biên](task2/output/my_sample_v1_output.json).
 
 ## Bài 3 — Thanh toán v2 (thêm `eligible`)
 
@@ -71,7 +71,7 @@ python task3/source/checkout_v2.py task3/input/sample_v2.json
 python task3/source/checkout_v2.py < task3/input/sample_v2.json
 ```
 
-Xem [kết quả trên dữ liệu mẫu](task3/output/sample_v2_output.json), [kết quả kiểm tra trường hợp biên](task3/output/examples_v2_output.json) và [diff từ v1 sang v2](task3/output/v1_to_v2.diff).
+Xem [kết quả trên dữ liệu mẫu](task3/output/sample_v2_output.json), [kết quả kiểm tra trường hợp biên](task3/output/my_sample_v2_output.json) và [diff từ v1 sang v2](task3/output/v1_to_v2.diff).
 
 | | v1 | v2 |
 |---|---|---|

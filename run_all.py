@@ -70,8 +70,8 @@ def main():
         failed |= p.returncode != 0
         p = run(
             [script],
-            f"{task}/output/examples_{version}_output.json",
-            stdin_file=f"{task}/input/examples_{version}.json",
+            f"{task}/output/my_sample_{version}_output.json",
+            stdin_file=f"{task}/input/my_sample_{version}.json",
         )
         failed |= p.returncode != 0
 

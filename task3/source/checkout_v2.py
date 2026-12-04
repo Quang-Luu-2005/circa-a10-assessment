@@ -18,6 +18,7 @@ Nếu toàn bộ đầu vào không phải JSON hoặc không phải mảng: ghi
 import json
 import sys
 
+# Hằng số
 MIN_AMOUNT = 0
 MAX_AMOUNT = 1_000_000_000
 
@@ -26,9 +27,11 @@ DISCOUNT_PERCENT = 8              # 8% của eligible, làm tròn xuống
 DISCOUNT_CAP = 115_000            # trần tổng giảm (voucher = 0 nên đây cũng là trần kết hợp)
 FREE_SHIPPING_THRESHOLD = 1_200_000  # miễn phí giao hàng khi subtotal >= ngưỡng (trước giảm)
 
+VOUCHER_DISCOUNT = 0
 INVALID_INPUT = "INVALID_INPUT"
 
 
+# Hàm hỗ trợ
 def is_valid_amount(value):
     # type(...) is int: loại bool (bool là lớp con của int trong Python), float (kể cả 1.0), str, None.
     return type(value) is int and MIN_AMOUNT <= value <= MAX_AMOUNT
@@ -44,16 +47,16 @@ def automatic_discount(eligible):
 def compute(subtotal, shipping, eligible):
     """Tính cho một đơn đã hợp lệ."""
     discount = automatic_discount(eligible)
-    voucher = 0  # không áp dụng voucher
     final_shipping = 0 if subtotal >= FREE_SHIPPING_THRESHOLD else shipping
     return {
         "automatic_discount": discount,
-        "voucher_discount": voucher,
+        "voucher_discount": VOUCHER_DISCOUNT,
         "shipping": final_shipping,
-        "total": subtotal - discount - voucher + final_shipping,
+        "total": subtotal - discount - VOUCHER_DISCOUNT + final_shipping,
     }
 
 
+# Hàm chính
 def process(items):
     """Xử lý mọi phần tử; một phần tử lỗi không làm dừng các phần tử khác."""
     results = []
@@ -75,6 +78,7 @@ def process(items):
     return results
 
 
+# Chạy từ dòng lệnh
 def main(argv):
     try:
         if len(argv) > 1:
